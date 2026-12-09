@@ -446,9 +446,11 @@ table tr:last-child td { border-bottom: none; }
 
       <div class="login-hint">
         <strong>📋 Daftar Akun (Testing)</strong>
-        <code>karyawan1</code> / <code>arofah123</code> → Toko Pusat<br>
-        <code>karyawan2</code> / <code>arofah456</code> → Toko Cabang 1<br>
-        <code>karyawan3</code> / <code>arofah789</code> → Toko Cabang 2
+        <code>karyawan1</code> / <code>arofah123</code> → Karangsalam<br>
+        <code>karyawan2</code> / <code>arofah456</code> → Karangwangkal 1<br>
+        <code>karyawan3</code> / <code>arofah789</code> → Karangwangkal 2<br>
+        <code>karyawan4</code> / <code>arofah000</code> → Dukuhwaluh<br>
+        <code>karyawan5</code> / <code>arofah111</code> → Encung
       </div>
     </div>
   </div>
@@ -478,7 +480,7 @@ table tr:last-child td { border-bottom: none; }
         <div class="avatar" id="userAvatar">K</div>
         <div class="uinfo">
           <div class="uname" id="userName">Karyawan</div>
-          <div class="urole" id="userRole">Toko Pusat</div>
+          <div class="urole" id="userRole">Karangsalam</div>
         </div>
       </div>
       <div class="sync-status connecting" id="syncStatus">
@@ -501,10 +503,10 @@ table tr:last-child td { border-bottom: none; }
         <div class="tb-icon"><i class="fas fa-store"></i></div>
         <div class="tb-info">
           <div class="tb-label">Anda mengelola data untuk</div>
-          <div class="tb-name" id="tokoBannerName">Toko Pusat</div>
+          <div class="tb-name" id="tokoBannerName">Karangsalam</div>
         </div>
       </div>
-      <div class="tb-right" id="tokoBannerCode">ID: toko-pusat</div>
+      <div class="tb-right" id="tokoBannerCode">ID: toko-karangsalam</div>
     </div>
 
     <div class="page-header">
@@ -645,9 +647,11 @@ window.hargaDefaultMap = hargaDefaultMap;
 
 <script>
 var ACCOUNTS = [
-  { username: 'karyawan1', password: 'arofah123', nama: 'Karyawan 1', role: 'karyawan', tokoId: 'toko-pusat', tokoNama: 'Toko Pusat' },
-  { username: 'karyawan2', password: 'arofah456', nama: 'Karyawan 2', role: 'karyawan', tokoId: 'toko-cabang-1', tokoNama: 'Toko Cabang 1' },
-  { username: 'karyawan3', password: 'arofah789', nama: 'Karyawan 3', role: 'karyawan', tokoId: 'toko-cabang-2', tokoNama: 'Toko Cabang 2' }
+  { username: 'karyawan1', password: 'arofah123', nama: 'Karangsalam', role: 'karyawan', tokoId: 'toko-karangsalam', tokoNama: 'Karangsalam' },
+  { username: 'karyawan2', password: 'arofah456', nama: 'Karangwangkal-1', role: 'karyawan', tokoId: 'toko-karangwangkal-1', tokoNama: 'Karangwangkal 1' },
+  { username: 'karyawan3', password: 'arofah789', nama: 'Karangwangkal-2', role: 'karyawan', tokoId: 'toko-karangwangkal-2', tokoNama: 'Karangwangkal 2' },
+  { username: 'karyawan4', password: 'arofah000', nama: 'Dukuhwaluh', role: 'karyawan', tokoId: 'toko-dukuhwaluh', tokoNama: 'Dukuhwaluh' },
+  { username: 'karyawan5', password: 'arofah111', nama: 'Encung', role: 'karyawan', tokoId: 'toko-encung', tokoNama: 'Encung' }
 ];
 
 var loginScreen = document.getElementById('loginScreen');
@@ -840,9 +844,6 @@ var isFirebaseReady = false;
 function getTokoId() { return window.__session?.tokoId || null; }
 function getTokoNama() { return window.__session?.tokoNama || 'Toko'; }
 
-/* =====================================================================
-   POPUP — support input password opsional
-   ===================================================================== */
 function showPopup(options) {
   return new Promise(function(resolve) {
     var overlay = document.getElementById('popupOverlay');
@@ -864,7 +865,6 @@ function showPopup(options) {
     title.textContent = options.title || 'Konfirmasi';
     message.textContent = options.message || 'Apakah Anda yakin?';
 
-    // Input password
     var needPassword = !!options.password;
     if (needPassword) {
       inputWrap.style.display = 'block';
@@ -880,11 +880,11 @@ function showPopup(options) {
     confirmBtn.textContent = options.confirmText || 'Ya, Lanjutkan';
     cancelBtn.textContent = options.cancelText || 'Batal';
 
-    // Validasi input password live
     var validatePw = function() {
       if (!needPassword) return true;
       return inputEl.value === options.password;
     };
+    
     if (needPassword) {
       confirmBtn.disabled = true;
       confirmBtn.style.opacity = '0.5';
@@ -1026,9 +1026,6 @@ function timeAgo(ts) {
   } catch (e) { return ''; }
 }
 
-/* =====================================================================
-   SNAPSHOT STOK AWAL
-   ===================================================================== */
 async function ensureStokSnapshot(tokoId, tanggal) {
   var docId = tokoId + '__' + tanggal;
   var docRef = doc(db, 'stok_snapshot', docId);
@@ -1348,13 +1345,11 @@ function attachButtonEvents() {
   if (btnCetak) btnCetak.addEventListener('click', function() { window.print(); });
   if (btnExport) btnExport.addEventListener('click', function() { if (window.exportLaporanCSV) window.exportLaporanCSV(); });
 
-  // RESET HARI INI dengan password 1234
   var btnReset = document.getElementById('btnResetHariIni');
   if (btnReset) {
     btnReset.addEventListener('click', async function() {
       var today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-      // Konfirmasi + password
       var ok = await showPopup({
         title: '⚠️ Reset Data Hari Ini',
         message: 'Semua transaksi HARI INI (' + today + ') akan dihapus:\n\n' +
@@ -1418,39 +1413,30 @@ function attachButtonEvents() {
 }
 window.attachButtonEvents = attachButtonEvents;
 
-/* =====================================================================
-   HAPUS PENDAPATAN + KURANGI ALOKASI PROPORSIONAL
-   ===================================================================== */
 async function deletePendapatanDanAlokasi(pendapatanDoc) {
   var tokoId = getTokoId();
   var today = getDateKey(pendapatanDoc.createdAt || pendapatanDoc.tanggal);
   var hargaTotal = Number(pendapatanDoc.jumlah) || 0;
   var metode = (pendapatanDoc.metode || 'cash').toLowerCase();
 
-  // 1. Ambil total pendapatan hari ini (sebelum hapus) untuk hitung proporsi
   var todayPendapatan = pendapatanList.filter(function(p) {
     return p.toko === tokoId && getDateKey(p.createdAt || p.tanggal) === today;
   });
   var totalPendapatanHari = todayPendapatan.reduce(function(s, p) { return s + (Number(p.jumlah) || 0); }, 0);
 
-  // 2. Ambil alokasi hari ini untuk metode tsb
   var todayAlokasi = alokasiHarianList.filter(function(a) {
     return a.toko === tokoId && a.tanggal === today && a.metode === metode;
   });
 
-  // 3. Hitung pengurangan
   var kurangi = 0;
   if (totalPendapatanHari > 0) {
-    // Proporsi: pendapatan yang dihapus / total pendapatan × alokasi
     var currentAlokasiTotal = todayAlokasi.reduce(function(s, a) { return s + (Number(a.jumlah) || 0); }, 0);
     kurangi = (hargaTotal / totalPendapatanHari) * currentAlokasiTotal;
     kurangi = Math.round(kurangi);
   }
 
-  // 4. Hapus dokumen pendapatan
   await deleteDoc(doc(db, 'pendapatan', pendapatanDoc.id));
 
-  // 5. Update alokasi
   if (todayAlokasi.length > 0 && kurangi > 0) {
     var alokasiRef = doc(db, 'alokasi_harian', todayAlokasi[0].id);
     var currentAlokasiAmount = Number(todayAlokasi[0].jumlah) || 0;
@@ -1464,9 +1450,6 @@ async function deletePendapatanDanAlokasi(pendapatanDoc) {
 }
 window.deletePendapatanDanAlokasi = deletePendapatanDanAlokasi;
 
-/* =====================================================================
-   RESET DATA HARI INI
-   ===================================================================== */
 async function resetDataHariIni() {
   var tokoId = getTokoId();
   if (!tokoId) throw new Error('Sesi tidak valid.');
@@ -1864,9 +1847,6 @@ document.getElementById('formEditNominal').addEventListener('submit', async func
   } catch (err) { alert('Gagal update: ' + err.message); }
 });
 
-/* =====================================================================
-   LAPORAN HARIAN
-   ===================================================================== */
 function getPendapatanPeriode(tokoId, dateStart, dateEnd) {
   var pendapatanToko = pendapatanList.filter(function(p) { return p.toko === tokoId; });
   var filtered = pendapatanToko.filter(function(p) {
@@ -2006,11 +1986,11 @@ function renderLaporanHarianPage() {
     return a.nama.localeCompare(b.nama);
   });
 
+  // TOTAL HANYA UNTUK JUMLAH (Rp) sesuai permintaan
   var totals = rows.reduce(function(acc, b) {
-    acc.awal += b.awal; acc.masuk += b.masuk; acc.keluar += b.keluar;
-    acc.sisa += b.sisa; acc.jumlah += b.jumlah;
+    acc.jumlah += b.jumlah;
     return acc;
-  }, { awal: 0, masuk: 0, keluar: 0, sisa: 0, jumlah: 0 });
+  }, { jumlah: 0 });
 
   window.__laporanRows = rows;
   window.__laporanTotals = totals;
@@ -2122,19 +2102,19 @@ function renderLaporanHarianPage() {
     <div class="lap-summary-grid">
       <div class="lap-summary-card">
         <div class="ls-label"><i class="fas fa-warehouse" style="color:var(--accent);"></i> Stok Awal</div>
-        <div class="ls-value" style="color:var(--accent);">${totals.awal.toLocaleString('id-ID')}</div>
+        <div class="ls-value" style="color:var(--accent);">${rows.reduce(function(s,x){return s+x.awal;},0).toLocaleString('id-ID')}</div>
       </div>
       <div class="lap-summary-card">
         <div class="ls-label"><i class="fas fa-plus-circle" style="color:var(--success);"></i> Tambahan Stok</div>
-        <div class="ls-value" style="color:var(--success);">+${totals.masuk.toLocaleString('id-ID')}</div>
+        <div class="ls-value" style="color:var(--success);">+${rows.reduce(function(s,x){return s+x.masuk;},0).toLocaleString('id-ID')}</div>
       </div>
       <div class="lap-summary-card">
         <div class="ls-label"><i class="fas fa-minus-circle" style="color:var(--danger);"></i> Stok Keluar</div>
-        <div class="ls-value" style="color:var(--danger);">-${totals.keluar.toLocaleString('id-ID')}</div>
+        <div class="ls-value" style="color:var(--danger);">-${rows.reduce(function(s,x){return s+x.keluar;},0).toLocaleString('id-ID')}</div>
       </div>
       <div class="lap-summary-card">
         <div class="ls-label"><i class="fas fa-boxes" style="color:var(--warning);"></i> Sisa Stok</div>
-        <div class="ls-value" style="color:var(--warning);">${totals.sisa.toLocaleString('id-ID')}</div>
+        <div class="ls-value" style="color:var(--warning);">${rows.reduce(function(s,x){return s+x.sisa;},0).toLocaleString('id-ID')}</div>
       </div>
     </div>
   `;
@@ -2169,11 +2149,7 @@ function renderLaporanHarianPage() {
             </tr>`;
           }).join('')}
           <tr class="lap-total-row">
-            <td>TOTAL</td>
-            <td style="text-align:center;">${totals.awal.toLocaleString('id-ID')}</td>
-            <td style="text-align:center;color:var(--success);">+${totals.masuk.toLocaleString('id-ID')}</td>
-            <td style="text-align:center;color:var(--danger);">-${totals.keluar.toLocaleString('id-ID')}</td>
-            <td style="text-align:center;">${totals.sisa.toLocaleString('id-ID')}</td>
+            <td colspan="5" style="text-align:right;">TOTAL TERJUAL</td>
             <td style="text-align:right;color:var(--success);">${fmtRupiah(totals.jumlah)}</td>
           </tr>
         </tbody>
@@ -2254,6 +2230,7 @@ window.exportLaporanCSV = function() {
     tAwal += b.awal; tMasuk += b.masuk; tKeluar += b.keluar; tSisa += b.sisa; tJumlah += b.jumlah;
     lines.push([esc(b.nama), b.awal, b.masuk, b.keluar, b.sisa, b.harga || 0, b.jumlah].join(';'));
   });
+  // Di CSV tetap kita print total semua untuk referensi
   lines.push(['TOTAL', tAwal, tMasuk, tKeluar, tSisa, '', tJumlah].join(';'));
 
   var csv = lines.join('\n');
@@ -2283,7 +2260,6 @@ function attachDeleteHandlers() {
       if (!confirmed) return;
       try {
         if (coll === 'pendapatan') {
-          // Ambil dokumen pendapatan
           var pendapatanDoc = pendapatanList.find(function(p) { return p.id === id; });
           if (pendapatanDoc) {
             await deletePendapatanDanAlokasi(pendapatanDoc);
