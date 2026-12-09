@@ -127,6 +127,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: v
 .btn-success:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(16,185,129,0.4); }
 .btn-danger { background: var(--danger); border: none; padding: 9px 22px; border-radius: 30px; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; gap: 8px; font-family: inherit; }
 .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(239,68,68,0.4); }
+.btn-danger:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn-warning { background: var(--warning); border: none; padding: 9px 22px; border-radius: 30px; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; gap: 8px; font-family: inherit; }
 .btn-warning:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245,158,11,0.4); }
 .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -201,12 +202,13 @@ table tr:last-child td { border-bottom: none; }
 .modal-box h3 i { color: var(--accent); }
 .form-group { margin-bottom: 14px; }
 .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.form-group input, .form-group select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 13px; }
-.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 13px; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
 .form-group input[readonly] { background: var(--bg-secondary); cursor: not-allowed; opacity: 0.7; }
 .form-group .helper-text { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
 .btn-secondary { flex: 1; background: var(--bg-primary); border: 1px solid var(--border-color); padding: 10px; border-radius: 30px; color: var(--text-primary); font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; }
+.btn-secondary:hover { background: var(--border-color); }
 .modal-actions .btn-primary { flex: 1; justify-content: center; }
 
 .setup-banner { background: rgba(245,158,11,0.12); border: 1px solid var(--warning); color: var(--warning); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 24px; font-size: 13px; line-height: 1.6; }
@@ -218,9 +220,6 @@ table tr:last-child td { border-bottom: none; }
 .modal-type-badge.keluar { background: rgba(239,68,68,0.15); color: var(--danger); }
 .modal-type-badge.pendapatan { background: rgba(245,158,11,0.15); color: var(--warning); }
 .modal-type-badge.pengeluaran { background: rgba(79,70,229,0.15); color: var(--accent); }
-
-.field-highlight { border-color: var(--success) !important; background: rgba(16,185,129,0.05) !important; }
-.field-highlight:focus { border-color: var(--success) !important; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); }
 
 .filter-section { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; padding: 12px 16px; background: var(--bg-primary); border-radius: 10px; }
 .filter-section label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
@@ -292,6 +291,7 @@ table tr:last-child td { border-bottom: none; }
 .popup-icon .fa-info-circle { color: var(--accent); }
 .popup-icon .fa-trash-alt { color: var(--danger); }
 .popup-icon .fa-edit { color: var(--accent); }
+.popup-icon .fa-lock { color: var(--warning); }
 .popup-box h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
 .popup-box p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; white-space: pre-line; }
 .popup-actions { display: flex; gap: 10px; justify-content: center; }
@@ -301,6 +301,10 @@ table tr:last-child td { border-bottom: none; }
 .popup-btn-confirm { background: var(--accent-gradient); color: #fff; box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3); }
 .popup-btn-confirm.danger { background: var(--danger); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3); }
 .popup-btn-confirm.success { background: var(--success); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3); }
+
+.popup-input-wrap { margin-top: 12px; }
+.popup-input-wrap input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; letter-spacing: 4px; }
+.popup-input-wrap input:focus { outline: none; border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,0.15); }
 
 .hamburger { display: none; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 12px; font-size: 18px; cursor: pointer; color: var(--text-primary); box-shadow: var(--shadow); align-items: center; gap: 8px; }
 .hamburger span { font-size: 13px; font-weight: 600; }
@@ -609,6 +613,9 @@ table tr:last-child td { border-bottom: none; }
     <div class="popup-icon" id="popupIcon"><i class="fas fa-question-circle"></i></div>
     <h3 id="popupTitle">Konfirmasi</h3>
     <p id="popupMessage">Apakah Anda yakin?</p>
+    <div class="popup-input-wrap" id="popupInputWrap" style="display:none;">
+      <input type="password" id="popupInput" placeholder="Masukkan password..." autocomplete="off" />
+    </div>
     <div class="popup-actions" id="popupActions">
       <button class="popup-btn popup-btn-cancel" id="popupCancel">Batal</button>
       <button class="popup-btn popup-btn-confirm" id="popupConfirm">Ya, Lanjutkan</button>
@@ -786,7 +793,7 @@ checkSession();
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAnalytics, isSupported as analyticsIsSupported } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-analytics.js";
 import {
-  getFirestore, collection, addDoc, deleteDoc, doc,
+  getFirestore, collection, addDoc, deleteDoc, doc, setDoc, getDoc,
   onSnapshot, query, orderBy, serverTimestamp,
   runTransaction, limit, getDocs, updateDoc, where
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
@@ -827,11 +834,15 @@ var stokTransaksiList = [];
 var pengeluaranList = [];
 var pendapatanList = [];
 var alokasiHarianList = [];
+var stokSnapshotMap = {};
 var isFirebaseReady = false;
 
 function getTokoId() { return window.__session?.tokoId || null; }
 function getTokoNama() { return window.__session?.tokoNama || 'Toko'; }
 
+/* =====================================================================
+   POPUP — support input password opsional
+   ===================================================================== */
 function showPopup(options) {
   return new Promise(function(resolve) {
     var overlay = document.getElementById('popupOverlay');
@@ -840,30 +851,70 @@ function showPopup(options) {
     var message = document.getElementById('popupMessage');
     var confirmBtn = document.getElementById('popupConfirm');
     var cancelBtn = document.getElementById('popupCancel');
+    var inputWrap = document.getElementById('popupInputWrap');
+    var inputEl = document.getElementById('popupInput');
 
     var iconMap = {
       'question': 'fa-question-circle', 'danger': 'fa-exclamation-circle',
       'success': 'fa-check-circle', 'info': 'fa-info-circle',
       'warning': 'fa-question-circle', 'trash': 'fa-trash-alt',
-      'edit': 'fa-edit', 'save': 'fa-save'
+      'edit': 'fa-edit', 'save': 'fa-save', 'lock': 'fa-lock'
     };
     icon.innerHTML = '<i class="fas ' + (iconMap[options.icon] || 'fa-question-circle') + '"></i>';
     title.textContent = options.title || 'Konfirmasi';
     message.textContent = options.message || 'Apakah Anda yakin?';
+
+    // Input password
+    var needPassword = !!options.password;
+    if (needPassword) {
+      inputWrap.style.display = 'block';
+      inputEl.value = '';
+      inputEl.placeholder = 'Masukkan password...';
+    } else {
+      inputWrap.style.display = 'none';
+      inputEl.value = '';
+    }
 
     var confirmClass = options.confirmClass || '';
     confirmBtn.className = 'popup-btn popup-btn-confirm' + (confirmClass ? ' ' + confirmClass : '');
     confirmBtn.textContent = options.confirmText || 'Ya, Lanjutkan';
     cancelBtn.textContent = options.cancelText || 'Batal';
 
+    // Validasi input password live
+    var validatePw = function() {
+      if (!needPassword) return true;
+      return inputEl.value === options.password;
+    };
+    if (needPassword) {
+      confirmBtn.disabled = true;
+      confirmBtn.style.opacity = '0.5';
+      inputEl.oninput = function() {
+        var ok = validatePw();
+        confirmBtn.disabled = !ok;
+        confirmBtn.style.opacity = ok ? '1' : '0.5';
+      };
+      setTimeout(function() { inputEl.focus(); }, 100);
+    }
+
     var newConfirmBtn = confirmBtn.cloneNode(true);
     var newCancelBtn = cancelBtn.cloneNode(true);
     confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
     cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
 
+    if (needPassword) {
+      newConfirmBtn.disabled = true;
+      newConfirmBtn.style.opacity = '0.5';
+      inputEl.oninput = function() {
+        var ok = validatePw();
+        newConfirmBtn.disabled = !ok;
+        newConfirmBtn.style.opacity = ok ? '1' : '0.5';
+      };
+    }
+
     overlay.classList.add('active');
 
     newConfirmBtn.addEventListener('click', function() {
+      if (needPassword && !validatePw()) return;
       overlay.classList.remove('active');
       resolve(true);
     });
@@ -975,6 +1026,59 @@ function timeAgo(ts) {
   } catch (e) { return ''; }
 }
 
+/* =====================================================================
+   SNAPSHOT STOK AWAL
+   ===================================================================== */
+async function ensureStokSnapshot(tokoId, tanggal) {
+  var docId = tokoId + '__' + tanggal;
+  var docRef = doc(db, 'stok_snapshot', docId);
+  try {
+    var snap = await getDoc(docRef);
+    if (!snap.exists()) {
+      var snapshotData = {};
+      window.daftarNamaBarang.forEach(function(nama) {
+        var key = tokoId + '__' + slugify(nama);
+        var item = stokItemsMap[key];
+        snapshotData[slugify(nama)] = item ? (Number(item.jumlah) || 0) : 0;
+      });
+      await setDoc(docRef, {
+        toko: tokoId, tanggal: tanggal, stok: snapshotData,
+        createdAt: serverTimestamp()
+      });
+      console.log('📸 Snapshot stok awal tersimpan untuk', tanggal);
+    }
+  } catch (e) { console.error('❌ Gagal simpan snapshot:', e); }
+}
+
+function getStokAwalMap(tokoId, tanggal) {
+  var snapKey = tokoId + '__' + tanggal;
+  if (stokSnapshotMap[snapKey]) {
+    var snapStok = stokSnapshotMap[snapKey].stok || {};
+    var result = {};
+    window.daftarNamaBarang.forEach(function(nama) {
+      var k = slugify(nama);
+      result[k] = (snapStok[k] !== undefined) ? snapStok[k] : 0;
+    });
+    return result;
+  }
+  var map = {};
+  window.daftarNamaBarang.forEach(function(nama) {
+    var key = tokoId + '__' + slugify(nama);
+    var item = stokItemsMap[key];
+    map[slugify(nama)] = item ? (Number(item.jumlah) || 0) : 0;
+  });
+  stokTransaksiList.forEach(function(t) {
+    if (t.toko !== tokoId) return;
+    var d = getDateKey(t.createdAt);
+    if (!d || d <= tanggal) return;
+    var k = slugify(t.nama);
+    if (map[k] === undefined) map[k] = 0;
+    if (t.tipe === 'masuk') map[k] -= Number(t.jumlah) || 0;
+    else map[k] += Number(t.jumlah) || 0;
+  });
+  return map;
+}
+
 function renderAll() {
   if (!isFirebaseReady || !window.__session) return;
   renderBadge();
@@ -1013,17 +1117,393 @@ function renderActionButtons() {
     html = `
       <button class="btn-primary" id="btnCetakLaporan"><i class="fas fa-print"></i> Cetak Laporan</button>
       <button class="btn-success" id="btnExportLaporan"><i class="fas fa-file-csv"></i> Export CSV</button>
+      <button class="btn-danger" id="btnResetHariIni"><i class="fas fa-trash-restore"></i> Reset Hari Ini</button>
     `;
   }
   container.innerHTML = html;
-
-  setTimeout(function() {
-    var btnCetak = document.getElementById('btnCetakLaporan');
-    var btnExport = document.getElementById('btnExportLaporan');
-    if (btnCetak) btnCetak.addEventListener('click', function() { window.print(); });
-    if (btnExport) btnExport.addEventListener('click', function() { if (window.exportLaporanCSV) window.exportLaporanCSV(); });
-  }, 30);
+  attachButtonEvents();
 }
+
+function openModal(title, iconClass, formHtml, onSubmit) {
+  var overlay = document.getElementById('modalOverlay');
+  var modalTitle = document.getElementById('modalTitle');
+  var form = document.getElementById('modalForm');
+
+  modalTitle.innerHTML = '<i class="fas ' + iconClass + '"></i> ' + title;
+  form.innerHTML = formHtml;
+  overlay.classList.add('active');
+
+  form.onsubmit = async function(e) {
+    e.preventDefault();
+    var btnSubmit = document.getElementById('btnSubmit');
+    var oldHtml = btnSubmit.innerHTML;
+    btnSubmit.disabled = true;
+    btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+    try {
+      await onSubmit(form);
+      overlay.classList.remove('active');
+    } catch (err) {
+      console.error(err);
+      alert('❌ Gagal: ' + (err.message || err));
+    } finally {
+      btnSubmit.disabled = false;
+      btnSubmit.innerHTML = oldHtml;
+    }
+  };
+}
+
+function attachButtonEvents() {
+  var btnMasuk = document.getElementById('btnStokMasuk');
+  var btnKeluar = document.getElementById('btnStokKeluar');
+  var btnPendapatan = document.getElementById('btnPendapatan');
+  var btnPengeluaran = document.getElementById('btnPengeluaran');
+
+  if (btnMasuk) {
+    btnMasuk.addEventListener('click', function() {
+      var options = window.daftarNamaBarang.map(function(n) {
+        var tokoId = getTokoId();
+        var key = tokoId + '__' + slugify(n);
+        var harga = stokItemsMap[key] && stokItemsMap[key].harga ? stokItemsMap[key].harga : (window.hargaDefaultMap[n] || 0);
+        return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + (harga > 0 ? ' — ' + fmtRupiah(harga) : '') + '</option>';
+      }).join('');
+      var formHtml = `
+        <div class="form-group">
+          <label>Nama Barang <span style="color:var(--danger);">*</span></label>
+          <select name="nama" required>
+            <option value="">— Pilih Barang —</option>
+            ${options}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Jumlah Masuk <span style="color:var(--danger);">*</span></label>
+          <input type="number" name="jumlah" min="1" placeholder="Contoh: 10" required />
+          <div class="helper-text">Stok masuk menambah unit, tidak menambah pendapatan.</div>
+        </div>
+      `;
+      openModal('Stok Masuk', 'fa-plus-circle', formHtml, async function(form) {
+        var nama = form.querySelector('[name="nama"]').value;
+        var jumlah = form.querySelector('[name="jumlah"]').value;
+        await window.__toko.submitStokMasuk({ nama: nama, jumlah: jumlah });
+        renderAll();
+      });
+    });
+  }
+
+  if (btnKeluar) {
+    btnKeluar.addEventListener('click', function() {
+      var options = window.daftarNamaBarang.map(function(n) {
+        var tokoId = getTokoId();
+        var key = tokoId + '__' + slugify(n);
+        var stok = stokItemsMap[key] ? (Number(stokItemsMap[key].jumlah) || 0) : 0;
+        var harga = stokItemsMap[key] && stokItemsMap[key].harga ? stokItemsMap[key].harga : (window.hargaDefaultMap[n] || 0);
+        return '<option value="' + escapeHtml(n) + '" data-stok="' + stok + '">' + escapeHtml(n) + ' (stok: ' + stok + ', Rp ' + Number(harga).toLocaleString('id-ID') + ')</option>';
+      }).join('');
+      var formHtml = `
+        <div class="form-group">
+          <label>Nama Barang <span style="color:var(--danger);">*</span></label>
+          <select name="nama" id="keluarNama" required>
+            <option value="">— Pilih Barang —</option>
+            ${options}
+          </select>
+          <div class="helper-text" id="stokTersediaInfo" style="color:var(--accent);font-weight:600;"></div>
+        </div>
+        <div class="form-group">
+          <label>Jumlah Keluar <span style="color:var(--danger);">*</span></label>
+          <input type="number" name="jumlah" id="keluarJumlah" min="1" placeholder="Contoh: 5" required />
+          <div class="validation-alert" id="stokKeluarAlert" style="margin-top:8px;margin-bottom:0;">
+            <i class="fas fa-exclamation-circle"></i> <span id="stokKeluarAlertText">Stok tidak cukup!</span>
+          </div>
+          <div class="helper-text">Stok keluar = barang terjual → menambah pendapatan otomatis.</div>
+        </div>
+        <div class="form-group">
+          <label>Keterangan (opsional)</label>
+          <input type="text" name="deskripsi" placeholder="Contoh: Penjualan shift pagi" />
+        </div>
+      `;
+      openModal('Stok Keluar (Terjual)', 'fa-minus-circle', formHtml, async function(form) {
+        var nama = form.querySelector('[name="nama"]').value;
+        var jumlah = Number(form.querySelector('[name="jumlah"]').value);
+        var deskripsi = form.querySelector('[name="deskripsi"]').value || undefined;
+        var tokoId = getTokoId();
+        var key = tokoId + '__' + slugify(nama);
+        var stokTersedia = stokItemsMap[key] ? (Number(stokItemsMap[key].jumlah) || 0) : 0;
+        if (jumlah > stokTersedia) {
+          throw new Error('Stok tidak cukup! Tersedia ' + stokTersedia + ', diminta ' + jumlah + '.');
+        }
+        await window.__toko.submitStokKeluar({ nama: nama, jumlah: jumlah, deskripsi: deskripsi });
+        renderAll();
+      });
+
+      setTimeout(function() {
+        var selectEl = document.getElementById('keluarNama');
+        var jumlahEl = document.getElementById('keluarJumlah');
+        var alertEl = document.getElementById('stokKeluarAlert');
+        var alertTextEl = document.getElementById('stokKeluarAlertText');
+        var infoEl = document.getElementById('stokTersediaInfo');
+        var btnSubmit = document.getElementById('btnSubmit');
+
+        function validate() {
+          var selectedOpt = selectEl.options[selectEl.selectedIndex];
+          var stok = selectedOpt ? parseInt(selectedOpt.dataset.stok || '0') : 0;
+          var jumlah = parseInt(jumlahEl.value || '0');
+          if (!selectEl.value) {
+            infoEl.textContent = '';
+            alertEl.classList.remove('show');
+            btnSubmit.disabled = false;
+            return;
+          }
+          infoEl.innerHTML = '<i class="fas fa-info-circle"></i> Stok tersedia: <strong>' + stok + '</strong>';
+          if (jumlah > stok && jumlah > 0) {
+            alertEl.classList.add('show');
+            alertTextEl.textContent = 'Jumlah keluar (' + jumlah + ') melebihi stok tersedia (' + stok + ')!';
+            btnSubmit.disabled = true;
+          } else if (jumlah <= 0 && jumlahEl.value !== '') {
+            alertEl.classList.add('show');
+            alertTextEl.textContent = 'Jumlah harus lebih dari 0!';
+            btnSubmit.disabled = true;
+          } else {
+            alertEl.classList.remove('show');
+            btnSubmit.disabled = false;
+          }
+        }
+
+        selectEl.addEventListener('change', validate);
+        jumlahEl.addEventListener('input', validate);
+        validate();
+      }, 50);
+    });
+  }
+
+  if (btnPendapatan) {
+    btnPendapatan.addEventListener('click', function() {
+      var options = window.daftarNamaBarang.map(function(n) {
+        return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>';
+      }).join('');
+      var formHtml = `
+        <div class="form-group">
+          <label>Nama Barang <span style="color:var(--danger);">*</span></label>
+          <select name="nama" required>
+            <option value="">— Pilih Barang —</option>
+            ${options}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Jumlah Terjual <span style="color:var(--danger);">*</span></label>
+          <input type="number" name="jumlah" min="1" placeholder="Contoh: 5" required />
+          <div class="helper-text">Pendapatan manual: tidak mengurangi stok.</div>
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" name="tanggal" value="${new Date().toISOString().slice(0, 10)}" />
+        </div>
+        <div class="form-group">
+          <label>Keterangan (opsional)</label>
+          <input type="text" name="deskripsi" placeholder="Contoh: Penjualan manual" />
+        </div>
+      `;
+      openModal('Tambah Pendapatan', 'fa-coins', formHtml, async function(form) {
+        var data = {
+          nama: form.querySelector('[name="nama"]').value,
+          jumlah: form.querySelector('[name="jumlah"]').value,
+          tanggal: form.querySelector('[name="tanggal"]').value,
+          deskripsi: form.querySelector('[name="deskripsi"]').value || undefined
+        };
+        await window.__toko.submitPendapatan(data);
+        renderAll();
+      });
+    });
+  }
+
+  if (btnPengeluaran) {
+    btnPengeluaran.addEventListener('click', function() {
+      var formHtml = `
+        <div class="form-group">
+          <label>Deskripsi Pengeluaran <span style="color:var(--danger);">*</span></label>
+          <input type="text" name="deskripsi" placeholder="Contoh: Beli gas LPG, bayar listrik" required />
+          <div class="helper-text">Kata kunci otomatis mendeteksi kategori (gas → Operasional, daging → Bahan Baku, dll).</div>
+        </div>
+        <div class="form-group">
+          <label>Jumlah (Rp) <span style="color:var(--danger);">*</span></label>
+          <input type="number" name="jumlah" min="1" placeholder="Contoh: 25000" required />
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" name="tanggal" value="${new Date().toISOString().slice(0, 10)}" />
+        </div>
+      `;
+      openModal('Tambah Pengeluaran', 'fa-arrow-down', formHtml, async function(form) {
+        var data = {
+          deskripsi: form.querySelector('[name="deskripsi"]').value,
+          jumlah: form.querySelector('[name="jumlah"]').value,
+          tanggal: form.querySelector('[name="tanggal"]').value
+        };
+        await window.__toko.submitPengeluaran(data);
+        renderAll();
+      });
+    });
+  }
+
+  var btnCetak = document.getElementById('btnCetakLaporan');
+  var btnExport = document.getElementById('btnExportLaporan');
+  if (btnCetak) btnCetak.addEventListener('click', function() { window.print(); });
+  if (btnExport) btnExport.addEventListener('click', function() { if (window.exportLaporanCSV) window.exportLaporanCSV(); });
+
+  // RESET HARI INI dengan password 1234
+  var btnReset = document.getElementById('btnResetHariIni');
+  if (btnReset) {
+    btnReset.addEventListener('click', async function() {
+      var today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+      // Konfirmasi + password
+      var ok = await showPopup({
+        title: '⚠️ Reset Data Hari Ini',
+        message: 'Semua transaksi HARI INI (' + today + ') akan dihapus:\n\n' +
+                 '• Stok masuk/keluar\n' +
+                 '• Pendapatan\n' +
+                 '• Pengeluaran\n' +
+                 '• Alokasi metode (QRIS/Cash/Online)\n' +
+                 '• Snapshot stok awal hari ini\n\n' +
+                 'Stok terkini (stok_items) TIDAK diubah.\n' +
+                 'Data TIDAK bisa dikembalikan!\n\n' +
+                 'Masukkan password untuk melanjutkan:',
+        icon: 'lock',
+        password: '1234',
+        confirmText: 'Ya, Reset',
+        confirmClass: 'danger'
+      });
+      if (!ok) return;
+
+      btnReset.disabled = true;
+      btnReset.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+
+      try {
+        var result = await resetDataHariIni();
+        await showPopup({
+          title: '✅ Reset Berhasil',
+          message: 'Data hari ini berhasil dihapus:\n\n' +
+                   '• ' + result.stokTrx + ' transaksi stok\n' +
+                   '• ' + result.pendapatan + ' pendapatan\n' +
+                   '• ' + result.pengeluaran + ' pengeluaran\n' +
+                   '• ' + result.alokasi + ' alokasi\n' +
+                   '• Snapshot hari ini di-reset\n\n' +
+                   'Stok terkini masih ' + getStokList().reduce(function(s, x) { return s + x.jumlah; }, 0) + ' unit.',
+          icon: 'success',
+          confirmText: 'OK',
+          confirmClass: 'success'
+        });
+        renderLaporanHarianPage();
+      } catch (err) {
+        alert('❌ Gagal reset: ' + (err.message || err));
+      } finally {
+        btnReset.disabled = false;
+        btnReset.innerHTML = '<i class="fas fa-trash-restore"></i> Reset Hari Ini';
+      }
+    });
+  }
+
+  var btnCancel = document.getElementById('btnCancel');
+  if (btnCancel && !btnCancel.__bound) {
+    btnCancel.__bound = true;
+    btnCancel.addEventListener('click', function() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    });
+  }
+  var overlayModal = document.getElementById('modalOverlay');
+  if (overlayModal && !overlayModal.__bound) {
+    overlayModal.__bound = true;
+    overlayModal.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('active');
+    });
+  }
+}
+window.attachButtonEvents = attachButtonEvents;
+
+/* =====================================================================
+   HAPUS PENDAPATAN + KURANGI ALOKASI PROPORSIONAL
+   ===================================================================== */
+async function deletePendapatanDanAlokasi(pendapatanDoc) {
+  var tokoId = getTokoId();
+  var today = getDateKey(pendapatanDoc.createdAt || pendapatanDoc.tanggal);
+  var hargaTotal = Number(pendapatanDoc.jumlah) || 0;
+  var metode = (pendapatanDoc.metode || 'cash').toLowerCase();
+
+  // 1. Ambil total pendapatan hari ini (sebelum hapus) untuk hitung proporsi
+  var todayPendapatan = pendapatanList.filter(function(p) {
+    return p.toko === tokoId && getDateKey(p.createdAt || p.tanggal) === today;
+  });
+  var totalPendapatanHari = todayPendapatan.reduce(function(s, p) { return s + (Number(p.jumlah) || 0); }, 0);
+
+  // 2. Ambil alokasi hari ini untuk metode tsb
+  var todayAlokasi = alokasiHarianList.filter(function(a) {
+    return a.toko === tokoId && a.tanggal === today && a.metode === metode;
+  });
+
+  // 3. Hitung pengurangan
+  var kurangi = 0;
+  if (totalPendapatanHari > 0) {
+    // Proporsi: pendapatan yang dihapus / total pendapatan × alokasi
+    var currentAlokasiTotal = todayAlokasi.reduce(function(s, a) { return s + (Number(a.jumlah) || 0); }, 0);
+    kurangi = (hargaTotal / totalPendapatanHari) * currentAlokasiTotal;
+    kurangi = Math.round(kurangi);
+  }
+
+  // 4. Hapus dokumen pendapatan
+  await deleteDoc(doc(db, 'pendapatan', pendapatanDoc.id));
+
+  // 5. Update alokasi
+  if (todayAlokasi.length > 0 && kurangi > 0) {
+    var alokasiRef = doc(db, 'alokasi_harian', todayAlokasi[0].id);
+    var currentAlokasiAmount = Number(todayAlokasi[0].jumlah) || 0;
+    var newAlokasi = currentAlokasiAmount - kurangi;
+    if (newAlokasi <= 0) {
+      await deleteDoc(alokasiRef);
+    } else {
+      await updateDoc(alokasiRef, { jumlah: newAlokasi });
+    }
+  }
+}
+window.deletePendapatanDanAlokasi = deletePendapatanDanAlokasi;
+
+/* =====================================================================
+   RESET DATA HARI INI
+   ===================================================================== */
+async function resetDataHariIni() {
+  var tokoId = getTokoId();
+  if (!tokoId) throw new Error('Sesi tidak valid.');
+  var today = new Date().toISOString().slice(0, 10);
+
+  var stokTrxHariIni = stokTransaksiList.filter(function(t) {
+    return t.toko === tokoId && getDateKey(t.createdAt) === today;
+  });
+  var pendapatanHariIni = pendapatanList.filter(function(p) {
+    return p.toko === tokoId && getDateKey(p.createdAt || p.tanggal) === today;
+  });
+  var pengeluaranHariIni = pengeluaranList.filter(function(p) {
+    return p.toko === tokoId && getDateKey(p.createdAt || p.tanggal) === today;
+  });
+  var alokasiHariIni = alokasiHarianList.filter(function(a) {
+    return a.toko === tokoId && a.tanggal === today;
+  });
+
+  var deletePromises = [];
+  stokTrxHariIni.forEach(function(t) { deletePromises.push(deleteDoc(doc(db, 'stok_transaksi', t.id))); });
+  pendapatanHariIni.forEach(function(p) { deletePromises.push(deleteDoc(doc(db, 'pendapatan', p.id))); });
+  pengeluaranHariIni.forEach(function(p) { deletePromises.push(deleteDoc(doc(db, 'pengeluaran', p.id))); });
+  alokasiHariIni.forEach(function(a) { deletePromises.push(deleteDoc(doc(db, 'alokasi_harian', a.id))); });
+
+  var snapId = tokoId + '__' + today;
+  deletePromises.push(deleteDoc(doc(db, 'stok_snapshot', snapId)).catch(function() {}));
+
+  await Promise.all(deletePromises);
+
+  return {
+    stokTrx: stokTrxHariIni.length,
+    pendapatan: pendapatanHariIni.length,
+    pengeluaran: pengeluaranHariIni.length,
+    alokasi: alokasiHariIni.length
+  };
+}
+window.resetDataHariIni = resetDataHariIni;
 
 function renderBadge() {
   var stokList = getStokList();
@@ -1385,28 +1865,8 @@ document.getElementById('formEditNominal').addEventListener('submit', async func
 });
 
 /* =====================================================================
-   LAPORAN HARIAN STOK + PENDAPATAN + PENGELUARAN
+   LAPORAN HARIAN
    ===================================================================== */
-
-function getStokAwalMap(tokoId, tanggal) {
-  var map = {};
-  window.daftarNamaBarang.forEach(function(nama) {
-    var key = tokoId + '__' + slugify(nama);
-    var item = stokItemsMap[key];
-    map[slugify(nama)] = item ? (Number(item.jumlah) || 0) : 0;
-  });
-  stokTransaksiList.forEach(function(t) {
-    if (t.toko !== tokoId) return;
-    var d = getDateKey(t.createdAt);
-    if (!d || d <= tanggal) return;
-    var k = slugify(t.nama);
-    if (map[k] === undefined) map[k] = 0;
-    if (t.tipe === 'masuk') map[k] -= Number(t.jumlah) || 0;
-    else map[k] += Number(t.jumlah) || 0;
-  });
-  return map;
-}
-
 function getPendapatanPeriode(tokoId, dateStart, dateEnd) {
   var pendapatanToko = pendapatanList.filter(function(p) { return p.toko === tokoId; });
   var filtered = pendapatanToko.filter(function(p) {
@@ -1458,7 +1918,6 @@ function getPengeluaranPeriode(tokoId, dateStart, dateEnd) {
 
   var total = filtered.reduce(function(s, p) { return s + (Number(p.jumlah) || 0); }, 0);
 
-  // Kategori sederhana berdasarkan kata kunci di deskripsi
   var kategoriMap = {};
   filtered.forEach(function(p) {
     var desc = (p.deskripsi || '').toLowerCase();
@@ -1517,10 +1976,8 @@ function renderLaporanHarianPage() {
   var barangMap = {};
   window.daftarNamaBarang.forEach(function(nama) {
     barangMap[slugify(nama)] = {
-      nama: nama,
-      awal: stokAwalMap[slugify(nama)] || 0,
-      masuk: 0, keluar: 0,
-      harga: getHargaFromFirestore(nama)
+      nama: nama, awal: stokAwalMap[slugify(nama)] || 0,
+      masuk: 0, keluar: 0, harga: getHargaFromFirestore(nama)
     };
   });
 
@@ -1536,14 +1993,12 @@ function renderLaporanHarianPage() {
     else barangMap[k].keluar += Number(t.jumlah) || 0;
   });
 
-  // TAMPILKAN SEMUA BARANG — Jumlah (Rp) hanya dari STOK KELUAR (terjual)
   var rows = Object.values(barangMap).map(function(b) {
     var sisa = b.awal + b.masuk - b.keluar;
-    var jumlah = b.keluar * (b.harga || 0); // hanya keluar yang dihitung Rp
+    var jumlah = b.keluar * (b.harga || 0);
     return { nama: b.nama, awal: b.awal, masuk: b.masuk, keluar: b.keluar, sisa: sisa, harga: b.harga, jumlah: jumlah };
   });
-  
-  // Urutkan: yang ada aktivitas dulu
+
   rows.sort(function(a, b) {
     var aAct = (a.masuk + a.keluar) > 0 ? 0 : 1;
     var bAct = (b.masuk + b.keluar) > 0 ? 0 : 1;
@@ -1581,7 +2036,6 @@ function renderLaporanHarianPage() {
     </div>
   `;
 
-  // ===== KARTU PENDAPATAN =====
   var pct = function(v) {
     return pendapatanPeriode.total > 0 ? ((v / pendapatanPeriode.total) * 100).toFixed(1) + '%' : '0%';
   };
@@ -1612,7 +2066,6 @@ function renderLaporanHarianPage() {
     </div>
   `;
 
-  // ===== KARTU PENGELUARAN =====
   var pengeluaranHtml = `
     <div class="expense-total-card" style="margin-bottom:20px;">
       <div class="today-label"><i class="fas fa-arrow-down"></i> TOTAL PENGELUARAN PERIODE <span style="font-size:12px;opacity:0.6;margin-left:10px;">(${escapeHtml(getTokoNama())})</span></div>
@@ -1649,7 +2102,6 @@ function renderLaporanHarianPage() {
     </div>
   `;
 
-  // ===== KARTU LABA BERSIH =====
   var labaBersih = pendapatanPeriode.total - pengeluaranPeriode.total;
   var labaHtml = `
     <div style="background:${labaBersih >= 0 ? 'linear-gradient(135deg, var(--accent), var(--accent-light))' : 'linear-gradient(135deg, #b91c1c, #ef4444)'};border-radius:var(--radius);padding:18px 24px;margin-bottom:20px;color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,0.15);">
@@ -1666,7 +2118,6 @@ function renderLaporanHarianPage() {
     </div>
   `;
 
-  // ===== RINGKASAN STOK =====
   var summaryHtml = `
     <div class="lap-summary-grid">
       <div class="lap-summary-card">
@@ -1688,7 +2139,6 @@ function renderLaporanHarianPage() {
     </div>
   `;
 
-  // ===== TABEL STOK =====
   var tableHtml = `<div class="card">
     <div class="card-header">
       <h3><i class="fas fa-table"></i> Rincian Stok Per Barang</h3>
@@ -1702,7 +2152,7 @@ function renderLaporanHarianPage() {
           <th style="text-align:center;">Tambahan</th>
           <th style="text-align:center;">Keluar</th>
           <th style="text-align:center;">Sisa Stok</th>
-          <th style="text-align:right;">Jumlah (Rp)</th>
+          <th style="text-align:right;">Terjual (Rp)</th>
         </tr></thead>
         <tbody>
           ${rows.map(function(b) {
@@ -1715,7 +2165,7 @@ function renderLaporanHarianPage() {
               <td style="text-align:center;color:var(--success);font-weight:600;">${b.masuk > 0 ? '+' + b.masuk.toLocaleString('id-ID') : '—'}</td>
               <td style="text-align:center;color:var(--danger);font-weight:600;">${b.keluar > 0 ? '-' + b.keluar.toLocaleString('id-ID') : '—'}</td>
               <td style="text-align:center;font-weight:800;color:${sisaColor};">${b.sisa.toLocaleString('id-ID')}</td>
-              <td style="text-align:right;font-weight:600;">${b.harga ? fmtRupiah(b.jumlah) : '—'}</td>
+              <td style="text-align:right;font-weight:700;color:${b.jumlah > 0 ? 'var(--success)' : 'var(--text-muted)'};">${b.jumlah > 0 ? fmtRupiah(b.jumlah) : '—'}</td>
             </tr>`;
           }).join('')}
           <tr class="lap-total-row">
@@ -1724,7 +2174,7 @@ function renderLaporanHarianPage() {
             <td style="text-align:center;color:var(--success);">+${totals.masuk.toLocaleString('id-ID')}</td>
             <td style="text-align:center;color:var(--danger);">-${totals.keluar.toLocaleString('id-ID')}</td>
             <td style="text-align:center;">${totals.sisa.toLocaleString('id-ID')}</td>
-            <td style="text-align:right;">${fmtRupiah(totals.jumlah)}</td>
+            <td style="text-align:right;color:var(--success);">${fmtRupiah(totals.jumlah)}</td>
           </tr>
         </tbody>
       </table>
@@ -1764,7 +2214,6 @@ window.exportLaporanCSV = function() {
     return s;
   };
 
-  // Pendapatan
   var pp = window.__laporanPendapatan || { total: 0, qris: 0, cash: 0, online: 0, other: 0, jumlahTransaksi: 0 };
   lines.push('RINGKASAN PENDAPATAN');
   lines.push(['Total Pendapatan', pp.total].join(';'));
@@ -1775,7 +2224,6 @@ window.exportLaporanCSV = function() {
   lines.push(['Jumlah Transaksi', pp.jumlahTransaksi].join(';'));
   lines.push('');
 
-  // Pengeluaran
   var pg = window.__laporanPengeluaran || { total: 0, items: [], jumlahTransaksi: 0, detail: [] };
   lines.push('RINGKASAN PENGELUARAN');
   lines.push(['Total Pengeluaran', pg.total].join(';'));
@@ -1785,12 +2233,10 @@ window.exportLaporanCSV = function() {
   lines.push(['Jumlah Transaksi', pg.jumlahTransaksi].join(';'));
   lines.push('');
 
-  // Laba Bersih
   lines.push('LABA BERSIH');
   lines.push(['Laba Bersih', pp.total - pg.total].join(';'));
   lines.push('');
 
-  // Detail Pengeluaran
   if (pg.detail.length > 0) {
     lines.push('DETAIL PENGELUARAN');
     lines.push(['Deskripsi', 'Tanggal', 'Jumlah'].join(';'));
@@ -1800,9 +2246,8 @@ window.exportLaporanCSV = function() {
     lines.push('');
   }
 
-  // Tabel Stok
   lines.push('RINCIAN STOK');
-  lines.push(['Nama Barang', 'Stok Awal', 'Tambahan', 'Keluar', 'Sisa Stok', 'Harga Satuan', 'Jumlah (Rp)'].join(';'));
+  lines.push(['Nama Barang', 'Stok Awal', 'Tambahan', 'Keluar', 'Sisa Stok', 'Harga Satuan', 'Terjual (Rp)'].join(';'));
 
   var tAwal = 0, tMasuk = 0, tKeluar = 0, tSisa = 0, tJumlah = 0;
   rows.forEach(function(b) {
@@ -1832,11 +2277,23 @@ function attachDeleteHandlers() {
       var labelMap = { 'pendapatan': 'pendapatan', 'pengeluaran': 'pengeluaran' };
       var confirmed = await showPopup({
         title: 'Hapus Data',
-        message: 'Apakah Anda yakin ingin menghapus data ' + (labelMap[coll] || '') + ' ini?',
+        message: 'Apakah Anda yakin ingin menghapus data ' + (labelMap[coll] || '') + ' ini?' + (coll === 'pendapatan' ? '\n\nAlokasi QRIS/Cash/Online terkait juga akan dikurangi.' : ''),
         icon: 'trash', confirmText: 'Ya, Hapus', confirmClass: 'danger'
       });
       if (!confirmed) return;
-      try { await deleteDoc(doc(db, coll, id)); }
+      try {
+        if (coll === 'pendapatan') {
+          // Ambil dokumen pendapatan
+          var pendapatanDoc = pendapatanList.find(function(p) { return p.id === id; });
+          if (pendapatanDoc) {
+            await deletePendapatanDanAlokasi(pendapatanDoc);
+          } else {
+            await deleteDoc(doc(db, 'pendapatan', id));
+          }
+        } else {
+          await deleteDoc(doc(db, coll, id));
+        }
+      }
       catch (e) { alert('Gagal menghapus: ' + e.message); }
     });
   });
@@ -1874,15 +2331,15 @@ async function submitStokKeluar(data) {
   var key = tokoId + '__' + slugify(nama);
   var itemRef = doc(db, 'stok_items', key);
   var hargaSatuan = getHargaFromFirestore(nama);
-  var clamped = false;
 
   await runTransaction(db, async function(tx) {
     var snap = await tx.get(itemRef);
     var current = snap.exists() ? (Number(snap.data().jumlah) || 0) : 0;
-    var next = current - jumlahInput;
-    if (next < 0) { next = 0; clamped = true; }
+    if (jumlahInput > current) {
+      throw new Error('Stok tidak cukup! Tersedia ' + current + ', diminta ' + jumlahInput + '.');
+    }
     tx.set(itemRef, {
-      nama: nama, jumlah: next, harga: hargaSatuan,
+      nama: nama, jumlah: current - jumlahInput, harga: hargaSatuan,
       toko: tokoId, tokoNama: getTokoNama(),
       updatedAt: serverTimestamp()
     }, { merge: true });
@@ -1904,7 +2361,7 @@ async function submitStokKeluar(data) {
       hargaSatuan: hargaSatuan, metode: 'cash'
     });
   }
-  return clamped;
+  return true;
 }
 
 async function submitPendapatan(data) {
@@ -1953,8 +2410,20 @@ if (isConfigured) {
       snap.docs.forEach(function(d) { stokItemsMap[d.id] = d.data(); });
       isFirebaseReady = true;
       setSyncStatus('online', '✅ Tersinkron • Real-time');
+      if (window.__session && window.__session.tokoId) {
+        var today = new Date().toISOString().slice(0, 10);
+        ensureStokSnapshot(window.__session.tokoId, today);
+      }
       renderAll();
     }, function(err) { console.error('❌ stok_items:', err); });
+
+    onSnapshot(query(collection(db, 'stok_snapshot')), function(snap) {
+      stokSnapshotMap = {};
+      snap.docs.forEach(function(d) {
+        stokSnapshotMap[d.id] = d.data();
+      });
+      if (window.currentMenu === 'laporan') renderLaporanHarianPage();
+    }, function(err) { console.error('❌ stok_snapshot:', err); });
 
     onSnapshot(query(collection(db, 'stok_transaksi'), orderBy('createdAt', 'desc'), limit(2000)), function(snap) {
       stokTransaksiList = snap.docs.map(function(d) { return { id: d.id, ...d.data() }; });
